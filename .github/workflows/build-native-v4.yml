@@ -20,6 +20,8 @@ jobs:
           java-version: "21"
       - name: Install Android command-line tools
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - name: Prepare SDK and shader tools
         run: |
           set -euxo pipefail
