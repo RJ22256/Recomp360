@@ -1,11 +1,11 @@
-name: Recomp360 Native v5 ARM64
+name: Recomp360 Native v5.1 ARM64
 on:
   workflow_dispatch:
   push:
     branches: [main]
     paths:
       - .github/workflows/build-native-v5.yml
-      - Recomp360-Native-v5-GitHub-build.zip
+      - Recomp360-Native-v5.1-GitHub-build.zip
 permissions:
   contents: read
 jobs:
@@ -28,9 +28,9 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y glslang-tools spirv-tools unzip zip
           sdkmanager "platforms;android-34" "platforms;android-35" "build-tools;35.0.0" "ndk;29.0.14206865" "cmake;3.30.3"
-      - name: Extract, test, validate shaders and compile v5
+      - name: Extract, test, validate shaders and compile v5.1
         run: |
-          unzip -q Recomp360-Native-v5-GitHub-build.zip -d build-source
+          unzip -q Recomp360-Native-v5.1-GitHub-build.zip -d build-source
           chmod +x build-source/ci/*
           bash build-source/ci/build-android.sh
         env:
@@ -38,9 +38,9 @@ jobs:
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Recomp360-Native-v5-arm64
+          name: Recomp360-Native-v5.1-arm64
           path: |
-            build-source/out/Recomp360-Native-v5.apk
+            build-source/out/Recomp360-Native-v5.1.apk
             build-source/out/SHA256SUMS.txt
             build-source/out/signing-info.txt
           if-no-files-found: error
